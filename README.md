@@ -39,14 +39,14 @@ Reusable Terraform module to create Azure Network Security Groups and configurab
 ## Example input
 
 ```hcl
-network_security_groups = {{
-  frontend = {{
+network_security_groups = {
+  frontend ={
     name                = "nsg-frontend"
     resource_group_name = "rg-dev"
     location            = "East US"
 
-    security_rules = {{
-      allow_https = {{
+    security_rules = {
+      allow_https = {
         name                       = "Allow-HTTPS"
         priority                   = 100
         direction                  = "Inbound"
@@ -55,19 +55,19 @@ network_security_groups = {{
         source_address_prefix      = "Internet"
         destination_address_prefix = "*"
         destination_port_range     = "443"
-      }}
-    }}
-  }}
-}}
+      }
+    }
+  }
+}
 ```
 
 ## Root module call
 
 ```hcl
-module "nsg" {{
+module "nsg" {
   source                  = "../../modules/nsg" (or) source                  = "git::https://github.com/SukhjiwanSinghAulakh/nsg.git"
   network_security_groups = var.network_security_groups
-}}
+}
 ```
 
 ## Input explanation and security notes
