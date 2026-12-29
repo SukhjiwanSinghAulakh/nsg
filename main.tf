@@ -2,9 +2,9 @@ resource "azurerm_network_security_group" "nsg" {
 
   for_each = var.network_security_groups
 
-  name                = each.value.name
-  resource_group_name = each.value.resource_group_name
-  location            = each.value.location
+  name                =  "${var.environment}-nsg-${each.value.name}"
+  resource_group_name = data.azurerm_resource_group.rg[each.key].name
+  location            = data.azurerm_resource_group.rg[each.key].location
 
   tags = each.value.tags
 
