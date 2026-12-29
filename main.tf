@@ -4,7 +4,7 @@ resource "azurerm_network_security_group" "nsg" {
 
   name                =  "${var.environment}-nsg-${each.value.name}"
   resource_group_name = data.azurerm_resource_group.rg[each.key].name
-  location            = data.azurerm_resource_group.rg[each.key].location
+  location            = each.value.location
 
   tags = each.value.tags
 
